@@ -1,6 +1,8 @@
 # Demo Surgery voice assistant (SMART Voice-style prototype)
 Browser mic -> speech-to-text -> LLM agent with tool calling -> text-to-speech. **Synthetic data only. Not a medical device. Prototype, not production.**
 
+**Author - Aakash Suresh Kumar **
+
 ## Run
 ```
 npm ci
@@ -31,10 +33,10 @@ When a call ends (End call button, 15-minute timeout, or server shutdown) one re
 | LLM invents a booking | Bookings only via tool result; reply follows tool output |
 | Caller data stored | Redaction + no persistence |
 
-## Known limits (say these in the interview)
+## Known limits 
 - Browser speech recognition (Chrome) sends audio to the browser vendor. Production would use Azure Speech under a data-processing agreement.
 - Keyword red flags are a floor, not a clinical triage tool. Needs clinical sign-off.
 - Not built yet: real telephony (Twilio/SIP), persistent store, Azure deployment/IaC, GP-system integration.
 
-## Demo script (5 min)
+## Demo (5 min)
 1. Architecture and the safety-first design. 2. Ask opening hours and book a nurse slot. 3. Say "chest pain" and show the instant 999 response without the LLM. 4. Show `npm run eval` and the CI file. 5. Discuss limits above.
