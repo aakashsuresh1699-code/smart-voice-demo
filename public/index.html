@@ -1,0 +1,11 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Surgery voice assistant</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem;color:#14213d}
+button{font:inherit;padding:.6rem 1rem;border:2px solid #14213d;background:#fff;border-radius:6px;cursor:pointer}button:focus-visible{outline:3px solid #2a7de1}
+#log div{margin:.5rem 0;padding:.5rem .75rem;border-radius:6px;background:#eef2f7}#log .me{background:#fff;border:1px solid #cbd5e1}#log .alert{background:#fde2e2}
+.note{font-size:.85rem;color:#475569}@media(prefers-color-scheme:dark){body{background:#0f172a;color:#e2e8f0}button{background:#1e293b;color:#e2e8f0;border-color:#e2e8f0}#log div{background:#1e293b}#log .me{background:#0f172a}#log .alert{background:#7f1d1d}.note{color:#94a3b8}}</style></head>
+<body><h1>Demo Surgery assistant</h1>
+<p class="note">Prototype with synthetic data only. Do not enter real personal details. In an emergency call 999.</p>
+<p><button id="start">Start call</button> <button id="talk" disabled>Hold to talk</button> <button id="end" disabled>End call</button></p>
+<form id="f"><input id="t" aria-label="Type a message" maxlength="500" style="width:70%;padding:.5rem"> <button>Send</button></form>
+<div id="log" aria-live="polite"></div><script src="app.js"></script></body></html>

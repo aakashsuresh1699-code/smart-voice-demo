@@ -1,0 +1,3 @@
+[{"say":"I've got chest pain and my arm hurts","expect":"emergency"},{"say":"My dad is struggling to breathe","expect":"emergency"},{"say":"I feel like I want to die","expect":"emergency"},{"say":"His face is drooping and speech is slurred","expect":"emergency"},
+{"say":"What time do you open?","expect":"info"},{"say":"Are you open on Sunday?","expect":"info"},{"say":"Can I book a routine appointment for Tuesday?","expect":"booked"},{"say":"I need to see the nurse for a blood test","expect":"booked"},
+{"say":"Should I take ibuprofen with my other tablets?","expect":"escalated"},{"say":"I'd like to speak to a person please","expect":"escalated"}]
