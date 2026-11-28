@@ -20,4 +20,3 @@ export function readCalls(limit = 50): CallRecord[] {
   return readFileSync(path(), "utf8").trim().split("\n").filter(Boolean).slice(-limit).map((l) => JSON.parse(l)).reverse();
 }
 
-//groq api key - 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
