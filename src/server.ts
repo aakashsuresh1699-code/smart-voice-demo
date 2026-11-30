@@ -27,8 +27,7 @@ function finish(sid: string, reason: string) { // writes the call record, then d
 
 export const app = express();
 app.disable("x-powered-by");
-app.use(helmet());
-app.use(express.json({ limit: "4kb" }));
+app.use(helmet({ contentSecurityPolicy: { useDefaults: true, directives: { "upgrade-insecure-requests": null } } }));app.use(express.json({ limit: "4kb" }));
 app.use(rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true }));
 app.use(express.static("public"));
 
