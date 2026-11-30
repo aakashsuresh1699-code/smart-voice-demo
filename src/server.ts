@@ -6,6 +6,8 @@ import { z } from "zod";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { respond, Msg, Outcome } from "./agent.js";
 import { readCalls, worst, writeCall } from "./calllog.js";
+import swaggerUi from "swagger-ui-express";
+import { spec } from "./openapi.js";
 
 const SECRET = process.env.JWT_SECRET ?? "";
 const PASS = process.env.DEMO_PASSCODE ?? "";
@@ -29,6 +31,7 @@ export const app = express();
 app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: { useDefaults: true, directives: { "upgrade-insecure-requests": null } } }));app.use(express.json({ limit: "4kb" }));
 app.use(rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true }));
+if (process.env.NODE_ENV !== "production") app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(spec)); // swagger ui changes
 app.use(express.static("public"));
 
 app.post("/api/token", (req, res) => {
